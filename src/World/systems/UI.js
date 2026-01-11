@@ -86,6 +86,19 @@ function objectsFolder(gui, obj) {
 				coneRotation.add(obj.cone.rotation, 'y', 1, 360, 0.001).name('Y');
 				coneRotation.add(obj.cone.rotation, 'z', 1, 360, 0.001).name('Z');
 }
+
+function createUI(cameraSettings, objectsSettings, lightSettings) {
+	const gui = new GUI({ width: 310 });
+
+	cameraFolder(gui, cameraSettings);
+	gridFolder(gui, objectsSettings.grid);
+	lightsFolder(gui, lightSettings);
+	// objectsFolder(gui, obj);
+	// characterFolder(gui, obj);
+}
+
+export { createUI };
+
 // function characterFolder(gui, obj) {
 // 	const character = gui.addFolder('Character').close();
 
@@ -234,16 +247,3 @@ function objectsFolder(gui, obj) {
 // 		crossFadeControls[ 3 ].enable();
 // 	}
 // }
-
-
-function createUI(lightSettings, obj) {
-	const gui = new GUI({ width: 310 });
-
-	cameraFolder(gui, obj.camera);
-	gridFolder(gui, obj.grid);
-	lightsFolder(gui, lightSettings);
-	// objectsFolder(gui, obj);
-	// characterFolder(gui, obj);
-}
-
-export { createUI };

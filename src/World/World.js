@@ -20,7 +20,6 @@ import { Resizer } from 			'./systems/Resizer.js';
 import { createUI } from 			'./systems/UI.js';
 
 class World {
-
 	// let model, skeleton, mixer, clock;
 
 	// const crossFadeControls = [];
@@ -31,8 +30,6 @@ class World {
 
 	// let singleStepMode = false;
 	// let sizeOfNextStep = 0;
-
-
 
 	constructor(container) {
 	// Configuration
@@ -130,7 +127,7 @@ class World {
 		const controls = createControls(camera, renderer.domElement);
 		const stats = createStats();
 		container.append(stats.domElement);
-		createUI(configLights, configObjects);
+		createUI(configCamera, configObjects, configLights);
 	// Animation loop
 		const loop = new Loop(camera, scene, renderer);
 	// Input handling
@@ -174,12 +171,12 @@ class World {
 		this.configCamera = configCamera;
 		this.configObjects = configObjects;
 		this.configLights = configLights;
-		this.config = config;
+		// this.config = config;
 		this.scene = scene;
 		this.loop = loop;
 	}
 	async init() {
-		const { storm, earth, fire } = await loadElements(this.config);
+		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(
 			earth,
 			fire,
