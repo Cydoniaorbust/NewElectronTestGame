@@ -139,9 +139,9 @@ class World {
 		// };
 		// loop.updatables.push(inputUpdater);
 	// Scene content
+		const grid = createGrid(configObjects);
 		// const cone = createCone(configObjects);
 		// const cube = createCube(configObjects);
-		const grid = createGrid(configObjects);
 		// const plane = createPlane(configObjects);
 		const lightObjects = letThereBeLight(configLights);
 	// Adding content to the scene
@@ -171,26 +171,17 @@ class World {
 		this.configCamera = configCamera;
 		this.configObjects = configObjects;
 		this.configLights = configLights;
-		// this.config = config;
 		this.scene = scene;
 		this.loop = loop;
 	}
 	async init() {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
-		this.loop.updatables.push(
-			earth,
-			fire,
-			storm,
-		);
+		this.loop.updatables.push(earth, fire, storm);
 		
 		const movement = new KeyboardController(storm, [earth, fire]);
 		this.loop.updatables.push(movement);
 		
-		this.scene.add(
-			earth,
-			fire,
-			storm,
-		);
+		this.scene.add(earth, fire, storm);
 	}
 	render() { renderer.render(scene, camera); }
 	start() { this.loop.start(); }
