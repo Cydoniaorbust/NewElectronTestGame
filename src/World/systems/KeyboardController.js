@@ -9,9 +9,7 @@ class KeyboardController {
 		// window.addEventListener('keydown', (e) => { keys[e.code] = true; });
 		// window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 	}
-	tick(delta
-		// , camera
-	) {
+	tick(delta, camera) {
 		// const speed = 5 * delta;
 		// if (this.keys.has('KeyW')) camera.position.z -= speed;
 		// if (this.keys.has('KeyS')) camera.position.z += speed;

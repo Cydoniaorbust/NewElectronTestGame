@@ -132,12 +132,14 @@ class World {
 		const loop = new Loop(camera, scene, renderer);
 	// Input handling
 		// const input = new KeyboardController();
-		// loop.updatables.push({ tick: (delta) => input.tick(delta, camera) });
 		
-		// const inputUpdater = {
-		// 	tick(delta) { input.tick(delta, camera); }
-		// };
-		// loop.updatables.push(inputUpdater);
+			/* 
+				This option is more concise and straightforward
+				it's called arrow function
+			*/
+		// loop.updatables.push({ tick: (delta) => input.tick(delta, camera) });
+
+		// loop.updatables.push({ tick(delta) { input.tick(delta, camera); } });
 	// Scene content
 		const grid = createGrid(configObjects);
 		// const cone = createCone(configObjects);
@@ -179,7 +181,10 @@ class World {
 		this.loop.updatables.push(earth, fire, storm);
 		
 		const movement = new KeyboardController(storm, [earth, fire]);
-		this.loop.updatables.push(movement);
+		this.loop.updatables.push(
+			// movement
+			{ tick: (delta) => movement.tick(delta, this.loop.camera) }
+		);
 		
 		this.scene.add(earth, fire, storm);
 	}
