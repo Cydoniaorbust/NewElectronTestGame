@@ -21,6 +21,11 @@ class Loop {
 		for (const object of this.updatables) {
 			object.tick?.(delta);
 		}
+
+		console.log(
+			'camera.y:',
+			this.camera.position.y.toFixed(4)
+		);
 	}
 }
 

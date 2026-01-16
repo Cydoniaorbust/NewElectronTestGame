@@ -87,10 +87,12 @@ function objectsFolder(gui, obj) {
 				coneRotation.add(obj.cone.rotation, 'z', 1, 360, 0.001).name('Z');
 }
 
-function createUI(cameraSettings, objectsSettings, lightSettings) {
+function createUI(
+	// cameraSettings, 
+	objectsSettings, lightSettings) {
 	const gui = new GUI({ width: 310 });
 
-	cameraFolder(gui, cameraSettings);
+	// cameraFolder(gui, cameraSettings);
 	gridFolder(gui, objectsSettings.grid);
 	lightsFolder(gui, lightSettings);
 	// objectsFolder(gui, obj);

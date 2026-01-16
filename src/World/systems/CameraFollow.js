@@ -37,13 +37,6 @@ class CameraFollow {
 			this.target.position.y + 1.5,
 			this.target.position.z
 		);
-		// this.controls.target.copy(this.target.position);
-		this.controls.update();
-
-		console.log(
-	'storm.y:', this.target.position.y.toFixed(4),
-	'target.y:', this.controls.target.y.toFixed(4)
-);
 	}
 }
 
