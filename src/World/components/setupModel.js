@@ -25,7 +25,6 @@ function setupModel(data, obj) {
 
 	// model.castShadow = obj.grunt.castShadow;
 	model.direction = new THREE.Vector3();
-
 	model.scale.copy(obj.grunt.scale);
 	model.speed = obj.grunt.speed;
 	model.turnSpeed = obj.grunt.turnSpeed;
@@ -33,6 +32,7 @@ function setupModel(data, obj) {
 	model.walkingSpeed = obj.grunt.walkingSpeed;
 
 	model.target = null;
+	model.autoTarget = true;
 
 	model.tick = (delta) => {
 		mixer.update(delta);

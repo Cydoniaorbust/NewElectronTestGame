@@ -5,13 +5,14 @@ import {
 	createCube,
 	createGrid,
 	createPlane,
-} from								'./components/3DObject.js';
+} from 								'./components/3DObject.js';
 import { loadElements } from 		'./components/GLTFLoader.js';
 import { createCamera } from 		'./components/Camera.js';
 import { letThereBeLight } from 	'./components/Lights.js';
 import { createScene } from 		'./components/Scene.js';
 import { createStats } from 		'./components/Stats.js';
 
+import { CameraFollow } from 		'./systems/CameraFollow.js';
 import { KeyboardController } from 	'./systems/KeyboardController.js';
 import { Loop } from 				'./systems/Loop.js';
 import { createControls } from 		'./systems/OrbitControls.js';
@@ -173,6 +174,7 @@ class World {
 		this.configCamera = configCamera;
 		this.configObjects = configObjects;
 		this.configLights = configLights;
+		this.controls = controls;
 		this.scene = scene;
 		this.loop = loop;
 	}
@@ -180,11 +182,17 @@ class World {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(earth, fire, storm);
 		
-		const movement = new KeyboardController(storm, [earth, fire]);
-		this.loop.updatables.push(
-			// movement
-			{ tick: (delta) => movement.tick(delta, this.loop.camera) }
-		);
+		const followCam = new CameraFollow(this.controls, storm);
+		this.loop.updatables.push(followCam);
+
+		const desiredDistance = this.loop.camera.position.distanceTo(storm.position);
+		this.controls.minDistance = desiredDistance;
+		this.controls.maxDistance = desiredDistance;
+		this.controls.target.copy(storm.position);
+		this.controls.update();
+
+		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
+		this.loop.updatables.push(movement);
 		
 		this.scene.add(earth, fire, storm);
 	}
