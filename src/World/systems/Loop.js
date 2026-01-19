@@ -23,8 +23,12 @@ class Loop {
 		}
 
 		console.log(
-			'camera.y:',
-			this.camera.position.y.toFixed(4)
+			'cam.x:',
+			this.camera.position.x.toFixed(4),
+			'y:',
+			this.camera.position.y.toFixed(4),
+			'z:',
+			this.camera.position.z.toFixed(4),
 		);
 	}
 }

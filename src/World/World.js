@@ -110,18 +110,15 @@ class World {
 		camera.position.set(0, 2, 8);
 
 		const cameraPivot = new THREE.Object3D();
-		scene.add(cameraPivot);
 		cameraPivot.add(camera);
-
-		const followOffset = new THREE.Vector3();
+		scene.add(cameraPivot);
 
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
 	// Controls & UI
 		const controls = createControls(camera, renderer.domElement);
-		controls.target.set(0, 0, 0);
+		controls.target.set(0, 1.5, 0);
 		controls.update();
-
 		const stats = createStats();
 		container.append(stats.domElement);
 		createUI(configObjects, configLights);
@@ -145,42 +142,32 @@ class World {
 		this.configLights = configLights;
 		this.cameraPivot = cameraPivot;
 		this.controls = controls;
-		this.followOffset = followOffset;
 		this.scene = scene;
 		this.loop = loop;
 	}
 	async init() {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(earth, fire, storm);
-
-		this.followOffset.subVectors(this.cameraPivot.position, storm.position);
-
-		this.cameraPivot.tick = (delta) => {
-			const targetPos = new THREE.Vector3().addVectors(
-				storm.position,
-				this.followOffset
-			);
-		
-			this.cameraPivot.position.lerp(targetPos, 0.1);
-		
-			this.controls.target.set(
-				storm.position.x,
-				storm.position.y + 1.5,
-				storm.position.z
-			);
-		
-			this.controls.update();
-		};
-		this.loop.updatables.push(this.cameraPivot);
+		this.scene.add(earth, fire, storm);
+	// Movement
+		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
+		this.loop.updatables.push(movement);
+	// Camera
+		// this.controls.target.set(
+		// 	storm.position.x,
+		// 	storm.position.y + 1.5,
+		// 	storm.position.z
+		// );
+		// this.controls.update();
+		const cameraFollow = new CameraFollow(this.controls, storm, this.cameraPivot)
+		this.loop.updatables.push(cameraFollow);
 
 		const desiredDistance = this.loop.camera.position.distanceTo(storm.position);
+		this.loop.camera.position.length();
 		this.controls.minDistance = desiredDistance;
 		this.controls.maxDistance = desiredDistance;
 
-		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
-		this.loop.updatables.push(movement);
-		
-		this.scene.add(earth, fire, storm);
+		console.log(this.scene);
 	}
 	render() { renderer.render(scene, camera); }
 	start() { this.loop.start(); }

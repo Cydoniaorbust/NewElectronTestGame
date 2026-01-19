@@ -1,43 +1,24 @@
 import * as THREE from 'three';
 
 class CameraFollow {
-	// constructor(camera, controls, target) {
-	// 	this.camera = camera;
-	// 	this.controls = controls;
-	// 	this.target = target;
-
-	// 	this.offset = new THREE.Vector3(-6, 4, 8);
-	// 	this.smoothness = 10;
-
-	// 	this._desiredPos = new THREE.Vector3();
-	// }
-
-	// tick(delta) {
-	// 	this._desiredPos
-	// 		.copy(this.target.position)
-	// 		.add(this.offset);
-
-	// 	this.camera.position.lerp(
-	// 		this._desiredPos,
-	// 		1 - Math.exp(-this.smoothness * delta)
-	// 	);
-
-	// 	this.controls.target.copy(this.target.position);
-	// }
-
-	// This was fixed camera option
-
-	constructor(controls, target) {
+	constructor(controls, target, pivot) {
 		this.controls = controls;
 		this.target = target;
+		this.pivot = pivot;
 	}
+
 	tick() {
+		this.pivot.position.x = this.target.position.x;
+		this.pivot.position.z = this.target.position.z;
+
 		this.controls.target.set(
 			this.target.position.x,
 			this.target.position.y + 1.5,
 			this.target.position.z
 		);
-	}
+
+		this.controls.update();
+	};
 }
 
 export { CameraFollow };

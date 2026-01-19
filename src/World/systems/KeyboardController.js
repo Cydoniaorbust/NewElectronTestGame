@@ -43,7 +43,6 @@ class KeyboardController {
 		if (this.keys.has('ShiftLeft')) mode = this.model.runningSpeed;
 		// dir.normalize();
 		this.model.speed = dir.length() * mode;
-		console.log(this.model.speed);
 	// Targeting
 		let closest = null;
 		let minDist = Infinity;
