@@ -109,18 +109,16 @@ class World {
 		const camera = createCamera();
 		camera.position.set(0, 2, 8);
 
-		const cameraPivot = new THREE.Object3D();
-		cameraPivot.add(camera);
-		scene.add(cameraPivot);
-
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
 	// Controls & UI
 		const controls = createControls(camera, renderer.domElement);
 		controls.target.set(0, 1.5, 0);
 		controls.update();
+
 		const stats = createStats();
 		container.append(stats.domElement);
+		
 		createUI(configObjects, configLights);
 	// Animation loop
 		const loop = new Loop(camera, scene, renderer);
@@ -140,7 +138,6 @@ class World {
 	// Outside access
 		this.configObjects = configObjects;
 		this.configLights = configLights;
-		this.cameraPivot = cameraPivot;
 		this.controls = controls;
 		this.scene = scene;
 		this.loop = loop;
@@ -153,21 +150,8 @@ class World {
 		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
 		this.loop.updatables.push(movement);
 	// Camera
-		// this.controls.target.set(
-		// 	storm.position.x,
-		// 	storm.position.y + 1.5,
-		// 	storm.position.z
-		// );
-		// this.controls.update();
-		const cameraFollow = new CameraFollow(this.controls, storm, this.cameraPivot)
-		this.loop.updatables.push(cameraFollow);
-
-		const desiredDistance = this.loop.camera.position.distanceTo(storm.position);
-		this.loop.camera.position.length();
-		this.controls.minDistance = desiredDistance;
-		this.controls.maxDistance = desiredDistance;
-
-		console.log(this.scene);
+		const followCam = new CameraFollow(this.controls, storm);
+		this.loop.updatables.push(followCam);
 	}
 	render() { renderer.render(scene, camera); }
 	start() { this.loop.start(); }

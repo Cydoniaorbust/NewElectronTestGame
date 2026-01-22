@@ -1,15 +1,19 @@
 import * as THREE from 'three';
 
 class CameraFollow {
-	constructor(controls, target, pivot) {
+	constructor(controls, target) {
 		this.controls = controls;
 		this.target = target;
-		this.pivot = pivot;
+		this.offset = new THREE.Vector3();
+		this.offset.copy(controls.object.position)
+			.sub(controls.target);
+			// Vector subbing calculates the distance between vectors
 	}
 
 	tick() {
-		this.pivot.position.x = this.target.position.x;
-		this.pivot.position.z = this.target.position.z;
+		// this.controls.object.position.copy(
+		// 	this.controls.target
+		// ).add(this.offset);
 
 		this.controls.target.set(
 			this.target.position.x,
