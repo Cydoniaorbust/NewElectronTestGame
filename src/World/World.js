@@ -1,13 +1,8 @@
 import * as THREE from 'three';
 
-import {
-	createCone,
-	createCube,
-	createGrid,
-	createPlane,
-} from 								'./components/3DObject.js';
-import { loadElements } from 		'./components/GLTFLoader.js';
+import { сreateGrid } from 			'./components/3DObject.js';
 import { createCamera } from 		'./components/Camera.js';
+import { loadElements } from 		'./components/GLTFLoader.js';
 import { letThereBeLight } from 	'./components/Lights.js';
 import { createScene } from 		'./components/Scene.js';
 import { createStats } from 		'./components/Stats.js';
@@ -31,21 +26,6 @@ class World {
 					vertexColors: true,
 				}),
 				// position: new THREE.Vector3(0, 1, 0),
-			},
-			cube: {
-				enable: false,
-				material: new THREE.MeshStandardMaterial({ color: 'white' }),
-				position: new THREE.Vector3(0, 2, 0),
-				rotate: true,
-				speed: .1,
-			},
-			cone: {
-				enable: false,
-				material: new THREE.MeshStandardMaterial({ color: 'white' }),
-				position: new THREE.Vector3(0, 2, 0),
-				rotate: true,
-				rotation: new THREE.Vector3(0, 0, 0),
-				speed: .1,
 			},
 			grunt: {
 				castShadow: true,
@@ -105,20 +85,13 @@ class World {
 		];
 	// Core setup
 		const scene = createScene();
-		
-		const camera = createCamera();
-		camera.position.set(0, 2, 8);
-
+		const camera = createCamera(new THREE.Vector3( 0, 2, 8 ));
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
 	// Controls & UI
-		const controls = createControls(camera, renderer.domElement);
-		controls.target.set(0, 1.5, 0);
-		controls.update();
-
+		const controls = createControls(camera, new THREE.Vector3(0, 1.5, 0), renderer.domElement);
 		const stats = createStats();
 		container.append(stats.domElement);
-		
 		createUI(configObjects, configLights);
 	// Animation loop
 		const loop = new Loop(camera, scene, renderer);
