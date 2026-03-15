@@ -86,15 +86,28 @@ function objectsFolder(gui, obj) {
 				coneRotation.add(obj.cone.rotation, 'y', 1, 360, 0.001).name('Y');
 				coneRotation.add(obj.cone.rotation, 'z', 1, 360, 0.001).name('Z');
 }
+function controlsFolder(gui, world) {
+	const controls = gui.addFolder('Controls').close();
+	controls.add({
+		stop: () => {
+			world.stop();
+			const startButton = document.getElementById('start');
+			if (startButton) {
+				startButton.style.display = 'block';
+			}
+		},
+	}, 'stop').name('Stop Animation');
+}
 
 function createUI(
 	// cameraSettings, 
-	objectsSettings, lightSettings) {
+	objectsSettings, lightSettings, world) {
 	const gui = new GUI({ width: 310 });
 
 	// cameraFolder(gui, cameraSettings);
 	gridFolder(gui, objectsSettings.grid);
 	lightsFolder(gui, lightSettings);
+	controlsFolder(gui, world);
 	// objectsFolder(gui, obj);
 	// characterFolder(gui, obj);
 }

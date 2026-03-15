@@ -7,12 +7,28 @@ async function main() {
 	const world = new World(container);
 	await world.init();
 
-	var x = document.getElementById('start');
-	x.onclick = function () {
-		document.getElementById('start').remove();
-		this.remove();
+	// Setup start button
+	const startButton = document.getElementById('start');
+	if (startButton) {
+		startButton.textContent = 'Click to Play';
+		startButton.style.position = 'absolute';
+		startButton.style.top = '50%';
+		startButton.style.left = '50%';
+		startButton.style.transform = 'translate(-50%, -50%)';
+		startButton.style.padding = '10px 20px';
+		startButton.style.fontSize = '16px';
+		startButton.style.cursor = 'pointer';
+		startButton.style.zIndex = '100';
 
-		world.start();
+		startButton.onclick = function () {
+			// Start animation loop when button clicked
+			world.start();
+			startButton.style.display = 'none';
+			// Setup UI after starting
+			world.setupUI();
+			// Request pointer lock for camera control
+			world.capsuleCamera.requestPointerLock();
+		};
 	}
 }
 

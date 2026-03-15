@@ -13,7 +13,7 @@ function createCamera(position) {
 
 	if (position instanceof THREE.Vector3) {
 		camera.position.copy(position);
-// that looks nice
+// this looks nice
 	} else if (position?.x !== undefined) {
 		camera.position.set(position.x, position.y, position.z);
 	}

@@ -1,16 +1,15 @@
 import * as THREE from 'three';
 
-import { сreateGrid } from 			'./components/3DObject.js';
+import { createGrid } from 			'./components/3DObject.js';
 import { createCamera } from 		'./components/Camera.js';
 import { loadElements } from 		'./components/GLTFLoader.js';
 import { letThereBeLight } from 	'./components/Lights.js';
 import { createScene } from 		'./components/Scene.js';
 import { createStats } from 		'./components/Stats.js';
 
-import { CameraFollow } from 		'./systems/CameraFollow.js';
+import { CapsuleCamera } from 		'./systems/CapsuleCamera.js';
 import { KeyboardController } from 	'./systems/KeyboardController.js';
 import { Loop } from 				'./systems/Loop.js';
-import { createControls } from 		'./systems/OrbitControls.js';
 import { createRenderer } from 		'./systems/Renderer.js';
 import { Resizer } from 			'./systems/Resizer.js';
 import { createUI } from 			'./systems/UI.js';
@@ -85,14 +84,16 @@ class World {
 		];
 	// Core setup
 		const scene = createScene();
-		const camera = createCamera(new THREE.Vector3( 0, 2, 8 ));
+		const camera = createCamera(new THREE.Vector3( 0, 0.5, 3 ));
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
-	// Controls & UI
-		const controls = createControls(camera, new THREE.Vector3(0, 1.5, 0), renderer.domElement);
+	// Capsule Camera System
+		const capsuleCamera = new CapsuleCamera(camera, renderer);
+		scene.add(capsuleCamera.getPivot());
+		scene.add(capsuleCamera.getCapsule());
+	// UI
 		const stats = createStats();
 		container.append(stats.domElement);
-		createUI(configObjects, configLights);
 	// Animation loop
 		const loop = new Loop(camera, scene, renderer);
 	// Scene content
@@ -105,15 +106,19 @@ class World {
 			scene.add(light);
 		}
 	// Registering updatables
-		loop.updatables.push(controls, stats, grid);
+		loop.updatables.push(stats, grid, capsuleCamera);
+		
+	// Setup UI after world is ready
+		this.setupUI = () => createUI(configObjects, configLights, this);
 	// Resizer
 		const resizer = new Resizer(container, camera, renderer);
 	// Outside access
 		this.configObjects = configObjects;
 		this.configLights = configLights;
-		this.controls = controls;
 		this.scene = scene;
 		this.loop = loop;
+		this.capsuleCamera = capsuleCamera;
+		this.renderer = renderer;
 	}
 	async init() {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
@@ -122,11 +127,10 @@ class World {
 	// Movement
 		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
 		this.loop.updatables.push(movement);
-	// Camera
-		const followCam = new CameraFollow(this.controls, storm);
-		this.loop.updatables.push(followCam);
+	// Camera - Using CapsuleCamera for first-person, so skip CameraFollow
+		// const followCam = new CameraFollow(this.controls, storm);
+		// this.loop.updatables.push(followCam);
 	}
-	render() { renderer.render(scene, camera); }
 	start() { this.loop.start(); }
 	stop() { this.loop.stop(); }
 }
