@@ -7,8 +7,7 @@ import { letThereBeLight } from 	'./components/Lights.js';
 import { createScene } from 		'./components/Scene.js';
 import { createStats } from 		'./components/Stats.js';
 
-import { CapsuleCamera } from 		'./systems/CapsuleCamera.js';
-import { KeyboardController } from 	'./systems/KeyboardController.js';
+import { MovementController } from 	'./systems/MovementController.js';
 import { Loop } from 				'./systems/Loop.js';
 import { createRenderer } from 		'./systems/Renderer.js';
 import { Resizer } from 			'./systems/Resizer.js';
@@ -87,10 +86,10 @@ class World {
 		const camera = createCamera(new THREE.Vector3( 0, 0.5, 3 ));
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
-	// Capsule Camera System
-		const capsuleCamera = new CapsuleCamera(camera, renderer);
-		scene.add(capsuleCamera.getPivot());
-		scene.add(capsuleCamera.getCapsule());
+	// Movement Controller System (handles both capsule and model movement)
+		const movementController = new MovementController(camera, renderer);
+		scene.add(movementController.getPivot());
+		scene.add(movementController.getCapsule());
 	// UI
 		const stats = createStats();
 		container.append(stats.domElement);
@@ -106,7 +105,7 @@ class World {
 			scene.add(light);
 		}
 	// Registering updatables
-		loop.updatables.push(stats, grid, capsuleCamera);
+		loop.updatables.push(stats, grid, movementController);
 		
 	// Setup UI after world is ready
 		this.setupUI = () => createUI(configObjects, configLights, this);
@@ -117,19 +116,17 @@ class World {
 		this.configLights = configLights;
 		this.scene = scene;
 		this.loop = loop;
-		this.capsuleCamera = capsuleCamera;
+		this.movementController = movementController;
 		this.renderer = renderer;
 	}
 	async init() {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(earth, fire, storm);
 		this.scene.add(earth, fire, storm);
-	// Movement
-		const movement = new KeyboardController(storm, [earth, fire], this.loop.camera);
-		this.loop.updatables.push(movement);
-	// Camera - Using CapsuleCamera for first-person, so skip CameraFollow
-		// const followCam = new CameraFollow(this.controls, storm);
-		// this.loop.updatables.push(followCam);
+	// Setup movementController to control the model
+		this.movementController.model = storm;
+		this.movementController.others = [earth, fire];
+		this.movementController.setMode('model');
 	}
 	start() { this.loop.start(); }
 	stop() { this.loop.stop(); }

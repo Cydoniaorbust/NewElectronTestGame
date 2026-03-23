@@ -88,6 +88,12 @@ function objectsFolder(gui, obj) {
 }
 function controlsFolder(gui, world) {
 	const controls = gui.addFolder('Controls').close();
+	
+	const modeConfig = { mode: world.movementController.getMode() };
+	controls.add(modeConfig, 'mode', ['capsule', 'model']).onChange((value) => {
+		world.movementController.setMode(value);
+	}).name('Movement Mode');
+	
 	controls.add({
 		stop: () => {
 			world.stop();
