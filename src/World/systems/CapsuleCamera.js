@@ -57,6 +57,8 @@ class CapsuleCamera {
 	setupEventListeners() {
 		// Only setup pointer lock listener initially
 		document.addEventListener('pointerlockchange', () => this.onPointerLockChange(), false);
+		
+		// this.renderer.domElement.addEventListener('click', () => this.requestPointerLock());
 	}
 
 	onDocumentMouseMove(e) {

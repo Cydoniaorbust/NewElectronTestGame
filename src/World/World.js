@@ -1,17 +1,19 @@
 import * as THREE from 'three';
 
-import { createGrid } from 			'./components/3DObject.js';
-import { createCamera } from 		'./components/Camera.js';
-import { loadElements } from 		'./components/GLTFLoader.js';
-import { letThereBeLight } from 	'./components/Lights.js';
-import { createScene } from 		'./components/Scene.js';
-import { createStats } from 		'./components/Stats.js';
+import { createGrid } from 					'./components/3DObject.js';
+import { createCamera } from 				'./components/Camera.js';
+import { loadElements } from 				'./components/GLTFLoader.js';
+import { letThereBeLight } from 		'./components/Lights.js';
+import { createScene } from 				'./components/Scene.js';
+import { createStats } from 				'./components/Stats.js';
 
 import { MovementController } from 	'./systems/MovementController.js';
-import { Loop } from 				'./systems/Loop.js';
-import { createRenderer } from 		'./systems/Renderer.js';
-import { Resizer } from 			'./systems/Resizer.js';
-import { createUI } from 			'./systems/UI.js';
+import { Loop } from 								'./systems/Loop.js';
+import { createRenderer } from 			'./systems/Renderer.js';
+import { Resizer } from 						'./systems/Resizer.js';
+import { createUI } from 						'./systems/UI.js';
+import { Character } from 					'./systems/Character.js';
+import { Weapon } from 							'./systems/Weapon.js';
 
 class World {
 	constructor(container) {
@@ -96,6 +98,7 @@ class World {
 	// Animation loop
 		const loop = new Loop(camera, scene, renderer);
 	// Scene content
+
 		const grid = createGrid(configObjects);
 		const lightObjects = letThereBeLight(configLights);
 
@@ -123,6 +126,18 @@ class World {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(earth, fire, storm);
 		this.scene.add(earth, fire, storm);
+		this.characters = [
+			new Character(earth, 'Earth'),
+			new Character(fire, 'Fire'),
+		];
+		this.weapon = new Weapon(
+			this.loop.camera,
+			this.renderer,
+			this.scene,
+			this.characters,
+			this.renderer.domElement.parentElement,
+		);
+		this.loop.updatables.push(this.weapon);
 	// Setup movementController to control the model
 		this.movementController.model = storm;
 		this.movementController.others = [earth, fire];

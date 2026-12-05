@@ -92,6 +92,7 @@ function controlsFolder(gui, world) {
 	const modeConfig = { mode: world.movementController.getMode() };
 	controls.add(modeConfig, 'mode', ['capsule', 'model']).onChange((value) => {
 		world.movementController.setMode(value);
+		world.movementController.requestPointerLock();
 	}).name('Movement Mode');
 	
 	controls.add({

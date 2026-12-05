@@ -27,7 +27,7 @@ async function main() {
 			// Setup UI after starting
 			world.setupUI();
 			// Request pointer lock for camera control
-			world.capsuleCamera.requestPointerLock();
+			world.movementController.requestPointerLock();
 		};
 	}
 }
