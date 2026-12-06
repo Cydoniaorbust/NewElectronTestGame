@@ -1,23 +1,26 @@
 import * as THREE from 'three';
 
-const clock = new THREE.Clock();
-
 class Loop {
 	constructor(camera, scene, renderer) {
 		this.camera = camera;
 		this.scene = scene;
 		this.renderer = renderer;
 		this.updatables = [];
+		this.clock = new THREE.Clock();
 	}
 	start() {
+		this.clock.start();
 		this.renderer.setAnimationLoop(() => {
 			this.tick();
 			this.renderer.render(this.scene, this.camera);
 		});
 	}
-	stop() { this.renderer.setAnimationLoop(null); }
+	stop() {
+		this.renderer.setAnimationLoop(null);
+		this.clock.stop();
+	}
 	tick() {
-		const delta = clock.getDelta();
+		const delta = this.clock.getDelta();
 		for (const object of this.updatables) {
 			object.tick?.(delta);
 		}

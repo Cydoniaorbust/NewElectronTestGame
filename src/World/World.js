@@ -85,7 +85,7 @@ class World {
 		];
 	// Core setup
 		const scene = createScene();
-		const camera = createCamera(new THREE.Vector3( 0, 0.5, 3 ));
+		const camera = createCamera(new THREE.Vector3( 0, 1.62, 3 ));
 		const renderer = createRenderer();
 		container.append(renderer.domElement);
 	// Movement Controller System (handles both capsule and model movement)
@@ -136,6 +136,7 @@ class World {
 			this.scene,
 			this.characters,
 			this.renderer.domElement.parentElement,
+			storm,
 		);
 		this.loop.updatables.push(this.weapon);
 	// Setup movementController to control the model

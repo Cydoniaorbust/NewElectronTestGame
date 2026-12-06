@@ -18,3 +18,59 @@ button {
 
 	background-color: #D0F0C0;
 }
+
+#pause-menu {
+	position: fixed;
+	inset: 0;
+	z-index: 2000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	box-sizing: border-box;
+	color: #fff;
+	background: rgba(5, 9, 18, 0.78);
+	font-family: Arial, sans-serif;
+}
+
+#pause-menu[hidden] {
+	display: none;
+}
+
+.pause-menu__panel {
+	width: min(100%, 380px);
+	padding: 32px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 12px;
+	background: #182131;
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+	text-align: center;
+}
+
+.pause-menu__panel h1 {
+	margin: 0 0 12px;
+	font-size: 28px;
+}
+
+.pause-menu__panel p {
+	margin: 0 0 24px;
+	color: #c7d0de;
+}
+
+#pause-resume {
+	position: static;
+	width: auto;
+	height: auto;
+	padding: 12px 20px;
+	transform: none;
+	border: 0;
+	border-radius: 6px;
+	color: #102033;
+	background: #d7edff;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+#pause-resume:hover {
+	background: #fff;
+}

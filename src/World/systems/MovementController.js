@@ -30,6 +30,12 @@ class MovementController extends CapsuleCamera {
 		if (e.code === 'KeyD') this.moveRight = isKeyDown;
 	}
 
+	resetInput() {
+		this.keys.clear();
+		this.prevKeys.clear();
+		super.resetInput();
+	}
+
 	tick(delta) {
 		if (this.mode === 'capsule') {
 			// Use parent's capsule movement
@@ -107,6 +113,10 @@ class MovementController extends CapsuleCamera {
 	setMode(mode) {
 		if (mode === 'capsule' || mode === 'model') {
 			this.mode = mode;
+			if (mode === 'model' && this.model) {
+				this.model.getWorldPosition(this.v);
+				this.pivot.position.copy(this.v);
+			}
 		}
 	}
 

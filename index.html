@@ -10,6 +10,13 @@
 	</head>
 	<body>
 		<div id="scene-container"></div>
-		<button onclick="myFunction()" id="start">Start</button>
+		<button id="start">Start</button>
+		<div id="pause-menu" class="pause-menu" lang="ru" hidden>
+			<div class="pause-menu__panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+				<h1 id="pause-title">Игра на паузе</h1>
+				<p>Нажмите Esc, чтобы продолжить.</p>
+				<button id="pause-resume" type="button">Вернуться в игру</button>
+			</div>
+		</div>
 	</body>
 </html>

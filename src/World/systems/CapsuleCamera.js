@@ -102,13 +102,15 @@ class CapsuleCamera {
 			document.removeEventListener('keyup', this.boundKeyUp, false);
 			this.renderer.domElement.removeEventListener('mousemove', this.boundMouseMove, false);
 			this.renderer.domElement.removeEventListener('wheel', this.boundMouseWheel, false);
-			
-			// Reset movement state
-			this.moveForward = false;
-			this.moveBackward = false;
-			this.moveLeft = false;
-			this.moveRight = false;
+			this.resetInput();
 		}
+	}
+
+	resetInput() {
+		this.moveForward = false;
+		this.moveBackward = false;
+		this.moveLeft = false;
+		this.moveRight = false;
 	}
 
 	onWindowResize() {
