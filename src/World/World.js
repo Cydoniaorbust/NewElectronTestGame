@@ -121,8 +121,16 @@ class World {
 		this.loop = loop;
 		this.movementController = movementController;
 		this.renderer = renderer;
+		this.initPromise = null;
 	}
-	async init() {
+	init() {
+		if (!this.initPromise) {
+			this.initPromise = this._initialize();
+		}
+
+		return this.initPromise;
+	}
+	async _initialize() {
 		const { storm, earth, fire } = await loadElements(this.configObjects);
 		this.loop.updatables.push(earth, fire, storm);
 		this.scene.add(earth, fire, storm);
